@@ -6,6 +6,15 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		D98B12B82E1EAD000050FBD0 /* FirebaseAI in Frameworks */ = {isa = PBXBuildFile; productRef = D98B12B72E1EAD000050FBD0 /* FirebaseAI */; };
+		D98B12BA2E1EAD000050FBD0 /* FirebaseAppCheck in Frameworks */ = {isa = PBXBuildFile; productRef = D98B12B92E1EAD000050FBD0 /* FirebaseAppCheck */; };
+		D98B12BC2E1EAD000050FBD0 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = D98B12BB2E1EAD000050FBD0 /* FirebaseAuth */; };
+		D98B12BE2E1EAD000050FBD0 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = D98B12BD2E1EAD000050FBD0 /* FirebaseCore */; };
+		D98B12C02E1EAD000050FBD0 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = D98B12BF2E1EAD000050FBD0 /* FirebaseFirestore */; };
+		D98B12C22E1EAD000050FBD0 /* FirebaseFirestoreCombine-Community in Frameworks */ = {isa = PBXBuildFile; productRef = D98B12C12E1EAD000050FBD0 /* FirebaseFirestoreCombine-Community */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		D98B12922E1E5EC50050FBD0 /* Phylo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Phylo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -23,6 +32,12 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D98B12BA2E1EAD000050FBD0 /* FirebaseAppCheck in Frameworks */,
+				D98B12BC2E1EAD000050FBD0 /* FirebaseAuth in Frameworks */,
+				D98B12BE2E1EAD000050FBD0 /* FirebaseCore in Frameworks */,
+				D98B12C22E1EAD000050FBD0 /* FirebaseFirestoreCombine-Community in Frameworks */,
+				D98B12C02E1EAD000050FBD0 /* FirebaseFirestore in Frameworks */,
+				D98B12B82E1EAD000050FBD0 /* FirebaseAI in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -65,6 +80,12 @@
 			);
 			name = Phylo;
 			packageProductDependencies = (
+				D98B12B72E1EAD000050FBD0 /* FirebaseAI */,
+				D98B12B92E1EAD000050FBD0 /* FirebaseAppCheck */,
+				D98B12BB2E1EAD000050FBD0 /* FirebaseAuth */,
+				D98B12BD2E1EAD000050FBD0 /* FirebaseCore */,
+				D98B12BF2E1EAD000050FBD0 /* FirebaseFirestore */,
+				D98B12C12E1EAD000050FBD0 /* FirebaseFirestoreCombine-Community */,
 			);
 			productName = Phylo;
 			productReference = D98B12922E1E5EC50050FBD0 /* Phylo.app */;
@@ -94,6 +115,9 @@
 			);
 			mainGroup = D98B12892E1E5EC50050FBD0;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				D98B12B62E1EAD000050FBD0 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = D98B12932E1E5EC50050FBD0 /* Products */;
 			projectDirPath = "";
@@ -177,7 +201,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
@@ -234,7 +258,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
@@ -324,6 +348,50 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		D98B12B62E1EAD000050FBD0 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 11.15.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		D98B12B72E1EAD000050FBD0 /* FirebaseAI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D98B12B62E1EAD000050FBD0 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAI;
+		};
+		D98B12B92E1EAD000050FBD0 /* FirebaseAppCheck */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D98B12B62E1EAD000050FBD0 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAppCheck;
+		};
+		D98B12BB2E1EAD000050FBD0 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D98B12B62E1EAD000050FBD0 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		D98B12BD2E1EAD000050FBD0 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D98B12B62E1EAD000050FBD0 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		D98B12BF2E1EAD000050FBD0 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D98B12B62E1EAD000050FBD0 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		D98B12C12E1EAD000050FBD0 /* FirebaseFirestoreCombine-Community */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D98B12B62E1EAD000050FBD0 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = "FirebaseFirestoreCombine-Community";
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = D98B128A2E1E5EC50050FBD0 /* Project object */;
 }
