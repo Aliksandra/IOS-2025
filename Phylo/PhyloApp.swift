@@ -8,16 +8,24 @@
 import SwiftUI
 import FirebaseCore
 
-
 @main
 struct PhyloApp: App {
+    
+    @StateObject var state: StateManager = StateManager()
+    
     init() {
         FirebaseApp.configure()
     }
 
     var body: some Scene {
         WindowGroup {
-            PlantsView()
+//            Text("Hello world")
+            AuthView().environmentObject(state)
         }
     }
+}
+
+#Preview {
+    AuthView()
+        .environmentObject(StateManager())
 }

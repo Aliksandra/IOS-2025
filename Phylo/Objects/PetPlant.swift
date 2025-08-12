@@ -9,7 +9,7 @@ import Foundation
 import FirebaseFirestore
 
 
-struct PetPlant: Codable, Identifiable {
+struct PetPlant: Codable, Identifiable, Hashable {
     @DocumentID var id: String?
     var plantType: String
     var givenName: String

@@ -1,0 +1,38 @@
+[
+    {
+        "id": 1,
+        "plantType": "big",
+        "givenName": "Houseplant",
+        "placement": "Wardrobe",
+        "wateringIntervalDays": 1,
+        "sunlight": "none",
+        "images": [
+            "https://www.ikea.com/nl/en/images/products/forenlig-plant-pot-in-outdoor-white__0817554_pe774233_s5.jpg",
+            "https://www.123planten.nl/media/catalog/product/cache/0dbc0221ed888f9845a12612000d41ec/g/r/grote_kentia_in_luxe_pot_1_2.jpg",
+            "https://www.123planten.nl/media/catalog/product/cache/7e47a816da2f8f1d082e569b4e2be5e7/s/t/strelitzia_plant_en_bloempot.jpg"
+        ]
+    },
+    {
+        "id": 2,
+        "plantType": "Sunflower",
+        "givenName": "Sunflower",
+        "placement": "Garden",
+        "wateringIntervalDays": 7,
+        "sunlight": "All of it",
+        "images": [
+            "https://www.reneesgarden.com/cdn/shop/articles/How_to_Grow_the_Biggest_Tallest_Sunflowers_Tips_from_an_Expert_1.jpg?v=1738005475&width=1100"
+        ]
+    },
+    {
+        "id": 3,
+        "plantType": "Cactus",
+        "givenName": "Cactus",
+        "placement": "On the stool",
+        "wateringIntervalDays": 14,
+        "sunlight": "Doesn't matter",
+        "images": [
+            "https://www.plantje.nl/media/kbase/article/image/Cactus-Opuntia-1024-768x768.jpeg"
+        ]
+    }
+
+]

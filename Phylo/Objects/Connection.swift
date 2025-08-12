@@ -9,7 +9,7 @@ import Foundation
 import FirebaseFirestore
 
 class Service {
-    private let db = Firestore.firestore()
+    let db = Firestore.firestore()
     private let collection = "plants"
     
     // add a plant
