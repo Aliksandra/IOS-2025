@@ -11,14 +11,15 @@ import PhotosUI
 struct AddEditPlant: View {
     @EnvironmentObject private var store: PlantStore
     @Environment(\.dismiss) private var dismiss
-    @ObservedObject private var vm: AddEditPlantVM
+    @StateObject private var vm: AddEditPlantVM
+    @State private var photoSelection: [PhotosPickerItem] = []
     
     init() {
-        self.vm = AddEditPlantVM()
+        _vm = StateObject(wrappedValue: AddEditPlantVM())
     }
     
-    init(plant: Plant) {
-        self.vm = AddEditPlantVM(plant: plant)
+    init(plant: Binding<Plant>) {
+        _vm = StateObject(wrappedValue: AddEditPlantVM(plant: plant))
     }
     
     var body: some View {
@@ -57,10 +58,11 @@ struct AddEditPlant: View {
                         await vm.loadImages()
                     }
                 }
-            } else {
-                // Fallback on earlier versions
             }
-        }.navigationTitle(Text("Adding plant"))
+        }.onAppear {
+            print(store)
+            self.vm.store = store
+        }.navigationTitle(Text(vm.navTitle))
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") {
@@ -69,14 +71,11 @@ struct AddEditPlant: View {
                     }.buttonStyle(.borderless)
                 }
             }
-            .onAppear {
-                self.vm.store = store
-            }
     }
 }
 
 #Preview {
-    struct Preview: View {
+    struct AddPlant: View {
         @State var plant = plants[0]
         var body: some View {
             NavigationView {
@@ -86,5 +85,15 @@ struct AddEditPlant: View {
         }
     }
     
-    return Preview()
+    struct EditPlant: View {
+        @State var plant = plants[0]
+        var body: some View {
+            NavigationView {
+                AddEditPlant(plant: $plant)
+                    .environmentObject(PlantStore())
+            }
+        }
+    }
+    
+    return EditPlant()
 }

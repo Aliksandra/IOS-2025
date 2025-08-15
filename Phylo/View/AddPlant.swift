@@ -1,37 +1,75 @@
 //
-//  EditPlant.swift
+//  AddPlant.swift
 //  Phylo
 //
-//  Created by Sasha  on 09/08/2025.
+//  Created by Sasha  on 15/08/2025.
 //
 
-import Foundation
 import SwiftUI
 import PhotosUI
+import Foundation
 
 struct AddPlant: View {
-    @EnvironmentObject private var store: PlantStore
     @Environment(\.dismiss) private var dismiss
-    
-    @State private var name: String = ""
-    @State private var placement: String = ""
-    @State private var type: String = ""
-    @State private var sunlight: String = ""
-    @State private var wateringInterval: Int = 1
-    @State private var images: [String] = []
-    @State private var photoSelection: PhotosPickerItem? = nil
-    @State private var showPicker: Bool = false
+    @EnvironmentObject private var store: PlantStore
+    @ObservedObject private var vm: AddPlantVM = AddPlantVM()
     
     var body: some View {
-        Text("foo")
+        Form {
+            Section("Name") {
+                TextField("Name", text: $vm.name)
+            }
+            Section("Type") {
+                TextField("Type", text: $vm.type)
+            }
+            Section("Placement") {
+                TextField("Placement", text: $vm.placement)
+            }
+            Section("Sunlight") {
+                TextField("Sunlight", text: $vm.sunlight)
+            }
+            Section("Watering interval") {
+                Stepper {
+                    Text(vm.stepperLabel)
+                } onIncrement: {
+                    vm.incrementInterval()
+                } onDecrement: {
+                    vm.decrementInterval()
+                }
+            }
+            if #available(iOS 17.0, *) {
+                Section("Pictures") {
+                    PhotosPicker(selection: $vm.photoSelection,
+                                 matching: .images,
+                                 photoLibrary: .shared()) {
+                        Text("Add picture")
+                    }
+                    PlantPictureList(images: $vm.images)
+                }.onChange(of: vm.photoSelection) {
+                    Task {
+                        await vm.loadImages()
+                    }
+                }
+            } else {
+                Text("Pictures can't be added on iOS versions below 17")
+            }
+        }.onAppear {
+            print(store)
+            self.vm.store = store
+        }.navigationTitle(Text("Add a plant"))
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save") {
+                        vm.save()
+                        dismiss()
+                    }.buttonStyle(.borderless)
+                }
+            }
     }
 }
 
-
-
 #Preview {
     struct Preview: View {
-        @State var plant = plants[0]
         var body: some View {
             NavigationView {
                 AddPlant()
@@ -39,14 +77,5 @@ struct AddPlant: View {
         }
     }
     
-    struct Foo: View {
-        @State private var photoSelection: [PhotosPickerItem] = []
-        var body: some View {
-            
-            Text("\($photoSelection.wrappedValue.count)")
-        }
-    }
-
-        
-    return Foo()
+    return Preview().environmentObject(PlantStore())
 }

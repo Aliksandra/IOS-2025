@@ -9,29 +9,36 @@ import Foundation
 import SwiftUI
 
 struct PlantBackgroundImages: View {
-    @Binding var plant: Plant
+    @Binding var images: [String]
     @State private var imageIndex = 0
     
     var body: some View {
         HStack {
             Button {
-                imageIndex = (imageIndex - 1 + plant.images.count) % plant.images.count
+                print(imageIndex)
+                if (imageIndex - 1 > 0) {
+                    imageIndex -= 1
+                } else {
+                    imageIndex = images.count - 1
+                }
             } label: {
                 Image(systemName: "arrow.left.circle")
             }
-            AsyncImage(url: URL(string: plant.images[imageIndex])){ result in
+            AsyncImage(url: URL(string: images[imageIndex])){ result in
                 result.image?
                     .resizable()
                     .aspectRatio(contentMode: .fit)
             }
             Button {
-                imageIndex = (imageIndex + 1) % plant.images.count
-
+                if (imageIndex + 1 < images.count) {
+                    imageIndex += 1
+                } else {
+                    imageIndex = 0
+                }
             } label: {
                 Image(systemName: "arrow.right.circle")
             }
-        }
-//        AsyncImage(url: url) { result in
+        }//        AsyncImage(url: url) { result in
 //            result.image?
 //                .resizable()
 //                .aspectRatio(contentMode: .fill)
@@ -45,7 +52,7 @@ struct PlantBackgroundImages: View {
         @State var plant: Plant = plants[0]
         
         var body: some View {
-            PlantBackgroundImages(plant: $plant)
+            PlantBackgroundImages(images: $plant.images)
         }
     }
     

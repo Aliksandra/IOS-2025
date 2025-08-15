@@ -5,22 +5,38 @@
 //  Created by Sasha  on 01/08/2025.
 //
 
-import Foundation
+import SwiftUI
 
 class PlantViewVM: ObservableObject {
-    @Published var plant: Plant
+    @Binding var plant: Plant
     
-    @Published var isEditing = false;
-    @Published var name: String
+    init(plant: Binding<Plant>) {
+        self._plant = plant
+    }
     
-    init(plant: Plant) {
-        self.plant = plant;
-        self.name = plant.givenName
+    var name: String {
+        get { plant.givenName }
+        set { plant.givenName = newValue }
+    }
+    
+    var images: [String] {
+        get { plant.images }
+        set { plant.images = newValue }
+    }
+    
+    var placement: String {
+        get { plant.placement }
+        set { plant.placement = newValue }
+    }
+    
+    var wateringInterval: Int {
+        get { plant.wateringIntervalDays }
+        set { plant.wateringIntervalDays = newValue }
     }
         
     var imageURL: URL? { URL(string: plant.images[0]) }
     
-    func editPlant() {
-        isEditing = true
+    var wateringLabel: String {
+        "Needs water every \(plant.wateringIntervalDays) day\(plant.wateringIntervalDays > 1 ? "(s)" : "" )"
     }
 }

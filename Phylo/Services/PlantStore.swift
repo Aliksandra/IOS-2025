@@ -12,7 +12,7 @@ class PlantStore: ObservableObject {
     
     private var lastPlantIndex = 4
     
-    func addPlant(plant: Plant){
+    func addPlant(plant: Plant) {
         var plant = plant
         plant.id = lastPlantIndex
         lastPlantIndex += 1

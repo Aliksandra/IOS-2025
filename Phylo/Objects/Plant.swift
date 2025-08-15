@@ -5,6 +5,8 @@
 //  Created by Sasha  on 01/08/2025.
 //
 
+import SwiftUI
+
 struct Plant: Hashable, Codable, Identifiable {
     var id: Int
     var plantType: String
@@ -15,6 +17,6 @@ struct Plant: Hashable, Codable, Identifiable {
     var images: [String]
         
     static func emptyPlant() -> Plant {
-        return Plant(id: -1, plantType: "", givenName: "", placement: "", wateringIntervalDays: -1, sunlight: "", images: [])
+        return Plant(id: -1, plantType: "", givenName: "", placement: "", wateringIntervalDays: 1, sunlight: "", images: [])
     }
 }

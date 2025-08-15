@@ -10,26 +10,31 @@ import SwiftUI
 
 struct PlantView: View {
     @EnvironmentObject private var state: PlantStore
-    @Binding var plant: Plant
+    @ObservedObject private var vm: PlantViewVM
+    
+    init(plant: Binding<Plant>) {
+        self._vm = ObservedObject(wrappedValue: PlantViewVM(plant: plant))
+    }
+    
     var body: some View {
             VStack(alignment: .center) {
-                if (plant.images.count > 0) {
-                    PlantBackgroundImages(plant: $plant)
+                if (vm.images.count > 0) {
+                    PlantBackgroundImages(images: $vm.images)
                         .frame(width: 200, height: 200)
                 }
-                Text(plant.givenName)
-                Text(plant.placement)
-                Text("Needs water every \(plant.wateringIntervalDays) days")
-                
+                Text(vm.name)
+                Text(vm.placement)
+                Text(vm.wateringLabel)
             }
-            .navigationBarTitle(Text(plant.givenName))
+            .navigationBarTitle(Text(vm.name))
             .toolbar {
                 NavigationLink {
-                    EditPlant(plant: $plant)
+                    AddEditPlant(plant: $vm.plant)
                 } label: {
                     Text("Edit")
                 }
             }
+            
             Spacer()
     }
 }
