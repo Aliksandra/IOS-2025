@@ -17,6 +17,26 @@ class PlantStore: ObservableObject {
         plant.id = lastPlantIndex
         lastPlantIndex += 1
         userPlants.append(plant)
-        print(userPlants)
+    }
+    
+    func deletePlant(plant: Plant) {
+        userPlants.removeAll(where: { listPlant in
+            listPlant.id == plant.id
+        })
+    }
+    
+    func updatePlant(plant: Plant) {
+        print("Updating the plant")
+        var index = userPlants.firstIndex(where: {listPlant in
+            listPlant.id == plant.id
+        })
+        
+        guard var index = index else {
+            print("No such plant")
+            return
+        }
+        
+        userPlants.remove(at: index)
+        userPlants.insert(plant, at: index)
     }
 }

@@ -10,17 +10,8 @@ import SwiftUI
 import FirebaseAuth
 
 class PlantListVM: ObservableObject {
+    var store: PlantStore? = nil
+    @Published var plantList: [Plant] = []
     
-//    @ObservedObject private var stateManager: StateManager
-    @State var addMode: Bool = false
-    
-    @Published var plantList: [Plant]
-    
-    init(plantList: [Plant]) {
-        self.plantList = plantList
-    }
-    
-    func setAddPlant() {
-        self.addMode = true
-    }
+    @Published var selection = Set<Int>()
 }

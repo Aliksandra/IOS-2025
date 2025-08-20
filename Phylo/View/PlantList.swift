@@ -8,8 +8,10 @@ import SwiftUI
 struct PlantList: View {
     @EnvironmentObject private var store: PlantStore
     
+    @ObservedObject private var vm: PlantListVM = PlantListVM()
+    
     var body: some View {
-        List($store.userPlants) { $plant in
+        List($vm.plantList) { $plant in
             NavigationLink {
                 PlantView(plant: $plant)
             } label: {
@@ -24,6 +26,10 @@ struct PlantList: View {
                         Image(systemName: "plus.circle")
                     }
                 }
+            }
+            .onAppear {
+                vm.store = store
+                vm.plantList = store.userPlants
             }
     }
 }

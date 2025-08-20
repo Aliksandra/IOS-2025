@@ -9,6 +9,7 @@ import Foundation
 import SwiftUI
 
 struct PlantView: View {
+    @Environment(\.dismiss) private var dismiss
     @EnvironmentObject private var state: PlantStore
     @ObservedObject private var vm: PlantViewVM
     
@@ -25,6 +26,12 @@ struct PlantView: View {
                 Text(vm.name)
                 Text(vm.placement)
                 Text(vm.wateringLabel)
+                
+                Spacer()
+                Button("Delete", role: .destructive) {
+                    vm.deletePlant()
+                    dismiss()
+                }.buttonStyle(.bordered)
             }
             .navigationBarTitle(Text(vm.name))
             .toolbar {

@@ -8,6 +8,8 @@
 import SwiftUI
 
 class PlantViewVM: ObservableObject {
+    @Environment(\.dismiss) private var dismiss
+    var store: PlantStore? = nil
     @Binding var plant: Plant
     
     init(plant: Binding<Plant>) {
@@ -38,5 +40,9 @@ class PlantViewVM: ObservableObject {
     
     var wateringLabel: String {
         "Needs water every \(plant.wateringIntervalDays) day\(plant.wateringIntervalDays > 1 ? "(s)" : "" )"
+    }
+    
+    func deletePlant() {
+        self.store?.deletePlant(plant: plant)
     }
 }

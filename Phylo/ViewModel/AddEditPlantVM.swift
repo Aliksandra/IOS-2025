@@ -79,6 +79,10 @@ class AddEditPlantVM: ObservableObject {
     }
     
     func save() {
+        guard let store = store else {
+            print("Store is nil!")
+            return
+        }
         print("Saving plant")
         if self.editing {
             print("Edit plant save")
@@ -89,12 +93,10 @@ class AddEditPlantVM: ObservableObject {
             plantBinding?.wrappedValue.wateringIntervalDays = wateringInterval
             plantBinding?.wrappedValue.images = self.images
             
+            store.updatePlant(plant: plantBinding!.wrappedValue)
+            
             print(plantBinding?.wrappedValue)
         } else {
-            guard let store = store else {
-                print("Store is nil!")
-                return
-            }
             store.addPlant(plant: Plant(id: -1, plantType: type, givenName: name, placement: placement, wateringIntervalDays: wateringInterval, sunlight: sunlight, images: images))
         }
     }
