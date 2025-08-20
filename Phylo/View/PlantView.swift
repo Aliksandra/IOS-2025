@@ -10,7 +10,7 @@ import SwiftUI
 
 struct PlantView: View {
     @Environment(\.dismiss) private var dismiss
-    @EnvironmentObject private var state: PlantStore
+    @EnvironmentObject private var store: PlantStore
     @ObservedObject private var vm: PlantViewVM
     
     init(plant: Binding<Plant>) {
@@ -40,6 +40,9 @@ struct PlantView: View {
                 } label: {
                     Text("Edit")
                 }
+            }
+            .onAppear {
+                vm.store = store
             }
             
             Spacer()

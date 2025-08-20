@@ -43,6 +43,10 @@ class PlantViewVM: ObservableObject {
     }
     
     func deletePlant() {
-        self.store?.deletePlant(plant: plant)
+        guard let store = store else {
+            print("Store is nil in PlantViewVM")
+            return
+        }
+        store.deletePlant(plant: plant)
     }
 }

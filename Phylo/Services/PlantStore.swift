@@ -20,9 +20,18 @@ class PlantStore: ObservableObject {
     }
     
     func deletePlant(plant: Plant) {
-        userPlants.removeAll(where: { listPlant in
+        
+        let index = userPlants.firstIndex(where: {listPlant in
             listPlant.id == plant.id
         })
+        
+        guard let index = index else {
+            print("No such plant to delete")
+            return
+        }
+        
+        userPlants.remove(at: index)
+        print(userPlants)
     }
     
     func updatePlant(plant: Plant) {
@@ -32,7 +41,7 @@ class PlantStore: ObservableObject {
         })
         
         guard var index = index else {
-            print("No such plant")
+            print("No such plant to update")
             return
         }
         
