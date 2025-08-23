@@ -24,6 +24,7 @@ struct PhyloApp: App {
 
     var body: some Scene {
         WindowGroup {
+//            PlantNetView()
             NavigationStack {
                 if userLoggedIn {
                     PlantList()

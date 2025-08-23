@@ -11,12 +11,22 @@ struct PlantList: View {
     @ObservedObject private var vm: PlantListVM = PlantListVM()
     
     var body: some View {
-        List($store.userPlants) { $plant in
-            NavigationLink {
-                PlantView(plant: $plant)
-            } label: {
-                Text(plant.givenName)
+        VStack {
+            List($store.userPlants) { $plant in
+                NavigationLink {
+                    PlantView(plant: $plant)
+                } label: {
+                    Text(plant.givenName)
+                }
             }
+            NavigationLink {
+                PlantNetView()
+            } label: {
+                Text("Discover a plant")
+            }
+            
+            Spacer()
+
         }.navigationBarTitle(Text("Phylo"))
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {

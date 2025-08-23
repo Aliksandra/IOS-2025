@@ -45,18 +45,16 @@ struct AddEditPlant: View {
                     vm.decrementInterval()
                 }
             }
-            if #available(iOS 17.0, *) {
-                Section("Pictures") {
-                    PhotosPicker(selection: $vm.photoSelection,
-                                 matching: .images,
-                                 photoLibrary: .shared()) {
-                        Text("Add picture")
-                    }
-                    PlantPictureList(images: $vm.images)
-                }.onChange(of: vm.photoSelection) {
-                    Task {
-                        await vm.loadImages()
-                    }
+            Section("Pictures") {
+                PhotosPicker(selection: $vm.photoSelection,
+                             matching: .images,
+                             photoLibrary: .shared()) {
+                    Text("Add picture")
+                }
+                PlantPictureList(images: $vm.images)
+            }.onChange(of: vm.photoSelection) { _ in
+                Task {
+                    await vm.loadImages()
                 }
             }
         }.onAppear {
