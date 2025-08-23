@@ -94,8 +94,6 @@ class AddEditPlantVM: ObservableObject {
             plantBinding?.wrappedValue.images = self.images
             
             store.updatePlant(plant: plantBinding!.wrappedValue)
-            
-            print(plantBinding!.wrappedValue)
         } else {
             store.addPlant(plant: Plant(id: nil, plantType: type, givenName: name, placement: placement, wateringIntervalDays: wateringInterval, sunlight: sunlight, images: images))
         }

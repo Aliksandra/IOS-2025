@@ -6,7 +6,8 @@
 //
 
 import FirebaseFirestore
-import Firebase
+import FirebaseCore
+import FirebaseStorage
 
 class PlantStore: ObservableObject {
     private var db = Firestore.firestore()
@@ -15,7 +16,6 @@ class PlantStore: ObservableObject {
     func getPlants() {
         do {
             let ref = db.collection("plants")
-            //            let ref = db.collection("users").document("RzKQ57jQSsUt3x6BK0jP9nV2h702").collection("plants")
             
             ref.getDocuments { snap, error in
                 if let error = error {
@@ -38,10 +38,46 @@ class PlantStore: ObservableObject {
     }
     
     func addPlant(plant: Plant)  {
+        let storage = Storage.storage()
+        let storageRef = storage.reference()
+
         print("Adding a plant: \(plant)")
         do {
-            let out = try  db.collection("plants").addDocument(from: plant)
-            print("out: \(out)")
+            let plantRef = try db.collection("plants").addDocument(from: plant)
+            let folder = plantRef.documentID
+            
+            var uploadedURLs: [String] = []
+            let dispatchGroup = DispatchGroup()
+            
+            for image in plant.images {
+                dispatchGroup.enter()
+                
+                let nameExtension = image.components(separatedBy: "/").last!
+                
+                let localFile = URL(string: image)!
+                
+                let fileRef = storageRef.child("\(folder)/\(nameExtension)")
+                
+                let uploadTask = fileRef.putFile(from: localFile, metadata: nil) { metadata, error in
+                    guard let metadata = metadata else {
+                        print("Some error occured with metadata: \(error)")
+                        dispatchGroup.leave()
+                        return
+                    }
+                    
+                    fileRef.downloadURL { url, error in
+                        if let url = url {
+                            uploadedURLs.append(url.absoluteString)
+                        }
+                        dispatchGroup.leave()
+                        
+                    }
+                }
+            }
+            
+            dispatchGroup.notify(queue: .main) {
+                plantRef.updateData(["images": uploadedURLs])
+            }
         } catch {
             print("Error adding a plant: \(error)")
         }
