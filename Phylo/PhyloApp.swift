@@ -7,11 +7,16 @@
 
 import SwiftUI
 import FirebaseCore
+import Firebase
+import FirebaseAuth
+import FirebaseFirestore
+
 
 @main
 struct PhyloApp: App {
+    @StateObject var store: PlantStore = PlantStore()
     
-    @StateObject var state: StateManager = StateManager()
+    @State private var userLoggedIn = false
     
     init() {
         FirebaseApp.configure()
@@ -19,13 +24,21 @@ struct PhyloApp: App {
 
     var body: some Scene {
         WindowGroup {
-//            Text("Hello world")
-            AuthView().environmentObject(state)
+            NavigationStack {
+                if userLoggedIn {
+                    PlantList()
+                } else {
+                    AuthView()
+                }
+            }
+            .environmentObject(store)
+            .onAppear {
+                Auth.auth().addStateDidChangeListener { auth, user in
+                    if user != nil {
+                        userLoggedIn.toggle()
+                    }
+                }
+            }
         }
     }
-}
-
-#Preview {
-    AuthView()
-        .environmentObject(StateManager())
 }

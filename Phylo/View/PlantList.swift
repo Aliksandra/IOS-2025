@@ -11,7 +11,7 @@ struct PlantList: View {
     @ObservedObject private var vm: PlantListVM = PlantListVM()
     
     var body: some View {
-        List($vm.plantList) { $plant in
+        List($store.userPlants) { $plant in
             NavigationLink {
                 PlantView(plant: $plant)
             } label: {
@@ -29,7 +29,7 @@ struct PlantList: View {
             }
             .onAppear {
                 vm.store = store
-                vm.plantList = store.userPlants
+                store.getPlants()
             }
     }
 }

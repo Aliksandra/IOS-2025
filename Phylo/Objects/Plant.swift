@@ -5,10 +5,11 @@
 //  Created by Sasha  on 01/08/2025.
 //
 
+import FirebaseFirestore
 import SwiftUI
 
 struct Plant: Hashable, Codable, Identifiable {
-    var id: Int
+    @DocumentID var id: String?
     var plantType: String
     var givenName: String
     var placement: String
@@ -17,6 +18,20 @@ struct Plant: Hashable, Codable, Identifiable {
     var images: [String]
         
     static func emptyPlant() -> Plant {
-        return Plant(id: -1, plantType: "", givenName: "", placement: "", wateringIntervalDays: 1, sunlight: "", images: [])
+        return Plant(id: "-1", plantType: "", givenName: "", placement: "", wateringIntervalDays: 1, sunlight: "", images: [])
     }
+    
+#if DEBUG
+    static func testPlant() -> Plant {
+      return Plant(
+        id: "1",
+        plantType: "Plant",
+        givenName: "My Lovely Plant",
+        placement: "Pavement",
+        wateringIntervalDays: 2,
+        sunlight: "Optional",
+        images: []
+      )
+    }
+#endif
 }

@@ -65,7 +65,7 @@ struct PlantPictureList: View {
 
 #Preview {
     struct Preview: View {
-        @State var plant = plants[0]
+        @State var plant = Plant.testPlant()
         var body: some View {
             NavigationView {
                 PlantPictureList(images: $plant.images)

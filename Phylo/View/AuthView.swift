@@ -1,92 +1,78 @@
 //
-//  AuthView.swift
+//  AuthView2.swift
 //  Phylo
 //
-//  Created by Sasha  on 02/08/2025.
+//  Created by Sasha  on 23/08/2025.
 //
 
-import Foundation
 import SwiftUI
 
 struct AuthView: View {
-    @EnvironmentObject private var state: StateManager
-    @ObservedObject private var vm = AuthVM()
     
+    @ObservedObject private var vm = AuthVM()
     var body: some View {
-        VStack {
-            if state.loggedIn {
-                PlantList()
-                Text("Logged in")
-            } else if vm.signingUp {
-                SignUpForm(vm: vm)
-            } else { // logging in
-                SignInForm(vm: vm)
+        NavigationView {
+            if vm.signingUp {
+                SignUp(vm: vm)
+            } else {
+                SignIn(vm: vm)
             }
-        }
+        }.navigationTitle("Welcome to Phylo")
     }
 }
 
-struct SignInForm: View {
-    @EnvironmentObject private var state: StateManager
-
+struct SignUp: View {
+    
     @ObservedObject var vm: AuthVM
     
     var body: some View {
         VStack {
-            TextField("Email", text: $vm.email)
-                .keyboardType(.emailAddress)
-                .padding()
-            
-            SecureField("Password", text: $vm.password)
-                .padding()
-            VStack {
+            Form {
+                Section("Email") {
+                    TextField("Email", text: $vm.email)
+                }
+                Section("Password") {
+                    SecureField("Password", text: $vm.password)
+                }
+                Section("Confirm Password") {
+                    SecureField("Confirm Password", text: $vm.confirmPassword)
+                }
+                Button("Sign up") {
+                    vm.signUp()
+                }.buttonStyle(.borderless)
+            }
+            Button("Sign in instead") {
+                vm.moveToSignIn()
+            }.buttonStyle(.borderless)
+        }
+    }
+}
+
+struct SignIn: View {
+    
+    @ObservedObject var vm: AuthVM
+    
+    var body: some View {
+        VStack {
+            Form {
+                Section("Email") {
+                    TextField("Email", text: $vm.email)
+                }
+                Section("Password") {
+                    SecureField("Password", text: $vm.password)
+                }
                 Button("Sign in") {
                     vm.signIn()
-                }.buttonStyle(.borderedProminent)
-                    .clipShape(.capsule)
-                    padding()
-                Button("Sign up") {
-                    vm.moveToSignUp()
-                }.buttonStyle(.bordered)
-                    .clipShape(.capsule)
-                    .padding()
+                }.buttonStyle(.borderless)
+
             }
-        }
-    }
-}
-
-struct SignUpForm: View {
-    @EnvironmentObject private var state: StateManager
-
-    @ObservedObject var vm: AuthVM
-    var body: some View {
-        Form {
-            TextField("Email", text: $vm.email)
-                .keyboardType(.emailAddress)
-                .padding()
-            
-            SecureField("Password", text: $vm.password)
-                .padding()
-            SecureField("Confirm Password", text: $vm.confirmPassword)
-                .padding()
-            
-            VStack {
-                Button("Sign Up") {
-                    vm.signUp()
-                }.buttonStyle(.borderedProminent)
-                    .clipShape(.capsule)
-                    .padding()
-                Button("Back to login") {
-                    vm.moveToLogIn()
-                }.buttonStyle(.bordered)
-                    .clipShape(.capsule)
-                    .padding()
-            }.padding()
+            Button("Sign up instead") {
+                vm.moveToSignUp()
+            }.buttonStyle(.borderless)
         }
     }
 }
 
 #Preview {
-    AuthView()
-        .environmentObject(StateManager())
+    return AuthView()
 }

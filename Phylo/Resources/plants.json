@@ -1,6 +1,6 @@
 [
     {
-        "id": 1,
+        "id": "1",
         "plantType": "big",
         "givenName": "Houseplant",
         "placement": "Wardrobe",
@@ -13,7 +13,7 @@
         ]
     },
     {
-        "id": 2,
+        "id": "2",
         "plantType": "Sunflower",
         "givenName": "Sunflower",
         "placement": "Garden",
@@ -24,7 +24,7 @@
         ]
     },
     {
-        "id": 3,
+        "id": "3",
         "plantType": "Cactus",
         "givenName": "Cactus",
         "placement": "On the stool",

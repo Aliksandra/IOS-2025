@@ -76,7 +76,7 @@ struct AddEditPlant: View {
 
 #Preview {
     struct AddPlant: View {
-        @State var plant = plants[0]
+        @State var plant = Plant.testPlant()
         var body: some View {
             NavigationView {
                 AddEditPlant()
@@ -86,7 +86,7 @@ struct AddEditPlant: View {
     }
     
     struct EditPlant: View {
-        @State var plant = plants[0]
+        @State var plant = Plant.testPlant()
         var body: some View {
             NavigationView {
                 AddEditPlant(plant: $plant)

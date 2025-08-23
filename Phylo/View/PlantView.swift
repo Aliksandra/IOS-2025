@@ -51,7 +51,7 @@ struct PlantView: View {
 
 #Preview {
     struct Preview: View {
-        @State var plant = plants[0]
+        @State var plant = Plant.testPlant()
         var body: some View {
             NavigationView {
                 PlantView(plant: $plant)

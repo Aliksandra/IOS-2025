@@ -33,11 +33,7 @@ class StateManager: ObservableObject {
             }
         }
     }
-    
-    func getCurrentUserPlants() -> [Plant] {
-        return plants
-    }
-    
+        
     func logout() {
         do {
             try Auth.auth().signOut()
@@ -50,7 +46,7 @@ class StateManager: ObservableObject {
     
     func signUp(email: String, password: String) {
         Auth.auth().createUser(withEmail: email, password: password) { result, error in
-            if let error = error {
+            if error != nil {
                 return
             }
             self.user = result?.user
@@ -60,7 +56,7 @@ class StateManager: ObservableObject {
     
     func signIn(email: String, password: String) {
         Auth.auth().signIn(withEmail: email, password: password) { result, error in
-            if let error = error {
+            if error != nil {
                 return
             }
             self.user = result?.user

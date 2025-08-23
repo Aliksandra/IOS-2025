@@ -49,7 +49,7 @@ struct PlantBackgroundImages: View {
 
 #Preview {
     struct Preview: View {
-        @State var plant: Plant = plants[0]
+        @State var plant: Plant = Plant.testPlant()
         
         var body: some View {
             PlantBackgroundImages(images: $plant.images)

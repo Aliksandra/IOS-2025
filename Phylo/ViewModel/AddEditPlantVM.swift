@@ -65,7 +65,7 @@ class AddEditPlantVM: ObservableObject {
     }
     
     var navTitle: String {
-        self.plant.id == -1 ? "Adding a plant" : "Editing \(name)"
+        self.plant.id == "-1" ? "Adding a plant" : "Editing \(name)"
     }
     
     func incrementInterval() {
@@ -95,9 +95,9 @@ class AddEditPlantVM: ObservableObject {
             
             store.updatePlant(plant: plantBinding!.wrappedValue)
             
-            print(plantBinding?.wrappedValue)
+            print(plantBinding!.wrappedValue)
         } else {
-            store.addPlant(plant: Plant(id: -1, plantType: type, givenName: name, placement: placement, wateringIntervalDays: wateringInterval, sunlight: sunlight, images: images))
+            store.addPlant(plant: Plant(id: nil, plantType: type, givenName: name, placement: placement, wateringIntervalDays: wateringInterval, sunlight: sunlight, images: images))
         }
     }
     

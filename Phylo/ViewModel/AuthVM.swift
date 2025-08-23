@@ -8,28 +8,43 @@
 import SwiftUI
 import FirebaseAuth
 
+import FirebaseFirestore
+
 class AuthVM: ObservableObject {
-    @EnvironmentObject private var state: StateManager
-    
     @Published var signingUp = false
     
     @Published var email: String = ""
     @Published var password: String = ""
     @Published var confirmPassword: String = ""
-        
+                
     func signUp() {
-        state.signUp(email: email, password: password)
+        Auth.auth().createUser(withEmail: email, password: password) { result, error in
+            if let error = error {
+                print("Error signing up: \(error.localizedDescription)")
+                return
+            }
+        }
     }
     
     func signIn() {
-        state.signIn(email: self.email, password: self.password)
+        Auth.auth().signIn(withEmail: email, password: password) { result, error in
+            if let error = error {
+                print("Error logging in: \(error.localizedDescription)")
+            }
+        }
     }
     
     func moveToSignUp() {
         self.signingUp = true
+        email = ""
+        password = ""
+        confirmPassword = ""
     }
     
-    func moveToLogIn() {
+    func moveToSignIn() {
         self.signingUp = false
+        email = ""
+        password = ""
+        confirmPassword = ""
     }
 }
