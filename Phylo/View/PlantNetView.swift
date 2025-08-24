@@ -12,6 +12,7 @@ struct PlantNetView: View {
 
     var body: some View {
         VStack {
+            Text("Select a picture to detect below")
             PhotosPicker(selection: $vm.selectedPicture, matching: .images, photoLibrary: .shared()) {
                 if let image = vm.image {
                     image
@@ -33,13 +34,18 @@ struct PlantNetView: View {
                     }
                 }.buttonStyle(.borderless)
             }
+            if vm.loading {
+                ProgressView("Detecting plant")
+            }
+            
             if !vm.gbifURL.isEmpty {
-                Text("\($vm.scientificName.wrappedValue), commonly known as \($vm.commonName.wrappedValue)")
+                Text("*\($vm.scientificName.wrappedValue)*\ncommonly known as *\($vm.commonName.wrappedValue)*")
+                    .multilineTextAlignment(.center)
                 Link("Click for more information", destination: URL(string: $vm.gbifURL.wrappedValue)!)
             }
             
             Spacer()
-        }
+        }.navigationTitle("Plant Detector")
     }
 }
 

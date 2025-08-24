@@ -19,8 +19,10 @@ class PlantNetVM: ObservableObject {
     @Published var scientificName = ""
     @Published var commonName = ""
     @Published var gbifURL = ""
+    @Published var loading: Bool = false
     
     func getPlant(imageURL: URL) {
+        loading = true
         AF.upload( multipartFormData: { multipartFormData in
             if let imageData = try? Data(contentsOf: imageURL) {
                 multipartFormData.append(imageData, withName: "images", fileName: imageURL.lastPathComponent, mimeType: "image/jpeg")
@@ -29,7 +31,6 @@ class PlantNetVM: ObservableObject {
         .responseJSON { response in
             switch response.result {
             case .success(let value):
-                print(value)
                 let valueData = value as! [String: Any]
                 let results = valueData["results"] as! [[String: Any]]
                 let bestResult = results[0]
@@ -38,7 +39,6 @@ class PlantNetVM: ObservableObject {
                                 
                 if let gbif = gbif {
                     self.gbifURL = "https://www.gbif.org/species/\(gbif)"
-                    print(self.gbifURL)
                 }
                 
                 let species = bestResult["species"] as! [String: Any]
@@ -47,6 +47,7 @@ class PlantNetVM: ObservableObject {
                 
                 self.scientificName = species["scientificNameWithoutAuthor"] as! String
                 
+                self.loading = false
             case .failure(let error):
                 print("Error \(error)")
             }
@@ -68,8 +69,11 @@ class PlantNetVM: ObservableObject {
                 let fileURL = tempDir.appendingPathComponent(fileName)
                 
                 try data.write(to: fileURL)
-                self.imageURL = fileURL
-                self.image = Image(uiImage: UIImage(data: data) ?? UIImage())
+                
+                await MainActor.run {
+                    self.imageURL = fileURL
+                    self.image = Image(uiImage: UIImage(data: data) ?? UIImage())
+                }
             }
         } catch {
             print("Error loading image: \(error)")
