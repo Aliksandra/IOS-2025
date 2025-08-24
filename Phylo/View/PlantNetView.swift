@@ -27,6 +27,15 @@ struct PlantNetView: View {
                 }
             }
             
+            if !vm.gbifURL.isEmpty {
+                Text("*\($vm.scientificName.wrappedValue)*\ncommonly known as *\($vm.commonName.wrappedValue)*")
+                    .multilineTextAlignment(.center)
+                Link("Click for more information", destination: URL(string: $vm.gbifURL.wrappedValue)!)
+            }
+
+            
+            Spacer()
+            
             if vm.image != nil {
                 Button("Detect") {
                     if let url = vm.imageURL {
@@ -38,13 +47,6 @@ struct PlantNetView: View {
                 ProgressView("Detecting plant")
             }
             
-            if !vm.gbifURL.isEmpty {
-                Text("*\($vm.scientificName.wrappedValue)*\ncommonly known as *\($vm.commonName.wrappedValue)*")
-                    .multilineTextAlignment(.center)
-                Link("Click for more information", destination: URL(string: $vm.gbifURL.wrappedValue)!)
-            }
-            
-            Spacer()
         }.navigationTitle("Plant Detector")
     }
 }

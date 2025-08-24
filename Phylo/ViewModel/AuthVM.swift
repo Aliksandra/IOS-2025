@@ -111,14 +111,20 @@ class AuthVM: ObservableObject {
     func moveToSignUp() {
         self.signingUp = true
         email = ""
+        emailError = ""
         password = ""
+        passwordError = ""
         confirmPassword = ""
+        confirmPasswordError = ""
     }
     
     func moveToSignIn() {
         self.signingUp = false
         email = ""
+        emailError = ""
         password = ""
+        passwordError = ""
         confirmPassword = ""
+        confirmPasswordError = ""
     }
 }

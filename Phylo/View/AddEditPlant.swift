@@ -45,6 +45,9 @@ struct AddEditPlant: View {
                     vm.decrementInterval()
                 }
             }
+            Section("Last watered") {
+                DatePicker("Last watered", selection: $vm.lastWateredSelection)
+            }
             Section("Pictures") {
                 PhotosPicker(selection: $vm.photoSelection,
                              maxSelectionCount: 5,

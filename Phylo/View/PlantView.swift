@@ -26,12 +26,18 @@ struct PlantView: View {
                 Text(vm.name)
                 Text(vm.placement)
                 Text(vm.wateringLabel)
+                Text(vm.lastWateredLabel)
                 
                 Spacer()
+                Button("Watered!") {
+                    vm.watered()
+                }.buttonStyle(.borderless)
+                    .padding()
                 Button("Delete", role: .destructive) {
                     vm.deletePlant()
                     dismiss()
-                }.buttonStyle(.bordered)
+                }.buttonStyle(.borderless)
+                    .padding()
             }
             .navigationBarTitle(Text(vm.name))
             .toolbar {

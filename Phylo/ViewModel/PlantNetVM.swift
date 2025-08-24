@@ -71,6 +71,7 @@ class PlantNetVM: ObservableObject {
                 try data.write(to: fileURL)
                 
                 await MainActor.run {
+                    self.gbifURL = ""
                     self.imageURL = fileURL
                     self.image = Image(uiImage: UIImage(data: data) ?? UIImage())
                 }

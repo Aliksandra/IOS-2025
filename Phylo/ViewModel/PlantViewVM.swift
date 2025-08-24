@@ -46,7 +46,10 @@ class PlantViewVM: ObservableObject {
                 "Needs water every \(plant.wateringIntervalDays) days"
             }
         }
-        
+    }
+    
+    var lastWateredLabel: String {
+        get { "Last watered on \(Date(timeIntervalSince1970: plant.lastWatered).formatted())" }
     }
     
     func deletePlant() {
@@ -55,5 +58,12 @@ class PlantViewVM: ObservableObject {
             return
         }
         store.deletePlant(plant: plant)
+    }
+    
+    func watered() {
+        if let store = store {
+            plant.lastWatered = Date.now.timeIntervalSince1970
+            store.watered(plant: plant)
+        }
     }
 }

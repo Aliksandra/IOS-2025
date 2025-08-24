@@ -54,7 +54,7 @@ class PlantStore: ObservableObject {
                                 content.subtitle = "Plant \(plant.givenName) at \(plant.placement) needs water!"
                                 content.sound = UNNotificationSound.default
                                 
-                                let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 60, repeats: true)
+                                let trigger = UNTimeIntervalNotificationTrigger(timeInterval: Double(plant.wateringIntervalDays) * 24 * 60 * 60, repeats: true)
                                 let request = UNNotificationRequest(identifier: plant.id!, content: content, trigger: trigger)
                                 
                                 print("registered notification for \(plant.givenName)")
@@ -89,6 +89,8 @@ class PlantStore: ObservableObject {
             print("No such plant to delete")
             return
         }
+        
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [plant.id!])
         
         db.collection("users").document(Auth.auth().currentUser!.uid).collection("plants").document(id).delete { error in
             if error != nil {
@@ -153,11 +155,17 @@ class PlantStore: ObservableObject {
         dispatchGroup.notify(queue: .main) {
             do {
                 plant.images = images
-                try Firestore.firestore().collection("users").document(Auth.auth().currentUser!.uid).collection("plants").document(plant.id!).setData(from: plant)
+                try self.db.collection("users").document(Auth.auth().currentUser!.uid).collection("plants").document(plant.id!).setData(from: plant)
             } catch {
                 print("Error saving plant")
             }
         }
     }
+    
+    func watered(plant: Plant) {
+        if let plantIndex = self.userPlants.firstIndex(of: plant) {
+            self.userPlants[plantIndex].lastWatered = plant.lastWatered
+            db.collection("users").document(Auth.auth().currentUser!.uid).collection("plants").document(plant.id!).updateData(["lastWatered": plant.lastWatered])
+        }
+    }
 }
-

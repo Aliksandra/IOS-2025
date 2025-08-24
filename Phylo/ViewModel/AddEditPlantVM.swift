@@ -22,6 +22,7 @@ class AddEditPlantVM: ObservableObject {
     @Published var loadingImages: Bool = false
     @Published var images: [String] = []
     
+    
     init() {
         self.editing = false
         self.plantBinding = nil
@@ -34,6 +35,11 @@ class AddEditPlantVM: ObservableObject {
         self.editing = true
         self.images = plant.wrappedValue.images
         calculateLabel()
+    }
+    
+    var lastWateredSelection: Date {
+        get { Date(timeIntervalSince1970: plant.lastWatered) }
+        set { plant.lastWatered = newValue.timeIntervalSince1970 }
     }
         
     var name: String {
@@ -99,10 +105,12 @@ class AddEditPlantVM: ObservableObject {
             plantBinding?.wrappedValue.sunlight = sunlight
             plantBinding?.wrappedValue.wateringIntervalDays = wateringInterval
             plantBinding?.wrappedValue.images = self.images
+            plantBinding?.wrappedValue.lastWatered = plant.lastWatered
             
             store.updatePlant(plant: plantBinding!.wrappedValue)
         } else {
-            store.addPlant(plant: Plant(id: nil, plantType: type, givenName: name, placement: placement, wateringIntervalDays: wateringInterval, sunlight: sunlight, images: images))
+            store.addPlant(plant: Plant(id: nil, plantType: type, givenName: name, placement: placement, wateringIntervalDays: wateringInterval, sunlight: sunlight, images: images,
+                                        lastWatered: plant.lastWatered))
         }
     }
     
