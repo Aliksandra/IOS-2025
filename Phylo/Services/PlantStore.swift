@@ -40,7 +40,7 @@ class PlantStore: ObservableObject {
                         }
                     }
                     
-                    UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
+//                    UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
                     self.userPlants.forEach { plant in
                         UNUserNotificationCenter.current().getPendingNotificationRequests { requests in
                             var ids: [String] = []
@@ -49,15 +49,7 @@ class PlantStore: ObservableObject {
                             }
                             
                             if ids.firstIndex(of: plant.id!) == nil {
-                                let content = UNMutableNotificationContent()
-                                content.title = "Water your plant!"
-                                content.subtitle = "Plant \(plant.givenName) at \(plant.placement) needs water!"
-                                content.sound = UNNotificationSound.default
-                                
-                                let trigger = UNTimeIntervalNotificationTrigger(timeInterval: Double(plant.wateringIntervalDays) * 24 * 60 * 60, repeats: true)
-                                let request = UNNotificationRequest(identifier: plant.id!, content: content, trigger: trigger)
-                                
-                                print("registered notification for \(plant.givenName)")
+                                let request = self.getNotificationRequest(plant: plant)
                                 UNUserNotificationCenter.current().add(request)
                             }
                         }
@@ -109,7 +101,25 @@ class PlantStore: ObservableObject {
         plant.images = []
                 
         do {
-            try db.collection("users").document(Auth.auth().currentUser!.uid).collection("plants").document(id).setData(from: plant)
+            let plantDoc = db.collection("users").document(Auth.auth().currentUser!.uid).collection("plants").document(id)
+            
+            plantDoc.getDocument() { snap, error in
+                if let error = error {
+                    print("Error in fetching the document: \(plantDoc)")
+                    return
+                }
+                
+                if (snap?.data()?["wateringInterval"] as? Int) != plant.wateringIntervalDays {
+                    // update notification for the plant
+                    UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [plant.id!])
+                    let request = self.getNotificationRequest(plant: plant)
+                    
+                    UNUserNotificationCenter.current().add(request)
+                }
+            }
+            
+            try plantDoc.setData(from: plant)
+            
             plant.images = images
             uploadImagesToStorage(plant: plant)
         } catch {
@@ -167,5 +177,15 @@ class PlantStore: ObservableObject {
             self.userPlants[plantIndex].lastWatered = plant.lastWatered
             db.collection("users").document(Auth.auth().currentUser!.uid).collection("plants").document(plant.id!).updateData(["lastWatered": plant.lastWatered])
         }
+    }
+    
+    private func getNotificationRequest(plant: Plant) -> UNNotificationRequest {
+        let content = UNMutableNotificationContent()
+        content.title = "Water your plant!"
+        content.subtitle = "Plant \(plant.givenName) at \(plant.placement) needs water!"
+        content.sound = UNNotificationSound.default
+        
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: Double(plant.wateringIntervalDays) * 24 * 60 * 60, repeats: true)
+        return UNNotificationRequest(identifier: plant.id!, content: content, trigger: trigger)
     }
 }
