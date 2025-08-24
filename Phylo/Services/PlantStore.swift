@@ -69,46 +69,15 @@ class PlantStore: ObservableObject {
     
     
     func addPlant(plant: Plant)  {
-        let storage = Storage.storage()
-        let storageRef = storage.reference()
+        var plant = plant
 
-        print("Adding a plant: \(plant)")
         do {
-            let plantRef = try db.collection("users").document(Auth.auth().currentUser!.uid).collection("plants").addDocument(from: plant)
-            let folder = plantRef.documentID
+            let images = plant.images
+            plant.images = []
             
-            var uploadedURLs: [String] = []
-            let dispatchGroup = DispatchGroup()
-            
-            for image in plant.images {
-                dispatchGroup.enter()
-                
-                let nameExtension = image.components(separatedBy: "/").last!
-                
-                let localFile = URL(string: image)!
-                
-                let fileRef = storageRef.child("\(folder)/\(nameExtension)")
-                
-                let uploadTask = fileRef.putFile(from: localFile, metadata: nil) { metadata, error in
-                    guard let metadata = metadata else {
-                        print("Some error occured with metadata: \(error)")
-                        dispatchGroup.leave()
-                        return
-                    }
-                    
-                    fileRef.downloadURL { url, error in
-                        if let url = url {
-                            uploadedURLs.append(url.absoluteString)
-                        }
-                        dispatchGroup.leave()
-                        
-                    }
-                }
-            }
-            
-            dispatchGroup.notify(queue: .main) {
-                plantRef.updateData(["images": uploadedURLs])
-            }
+            try db.collection("users").document(Auth.auth().currentUser!.uid).collection("plants").addDocument(from: plant)
+            plant.images = images
+            updatePlant(plant: plant)
         } catch {
             print("Error adding a plant: \(error)")
         }
@@ -129,16 +98,65 @@ class PlantStore: ObservableObject {
     }
     
     func updatePlant(plant: Plant) {
-        print("Updating the plant")
+        var plant = plant
         guard let id = plant.id else {
-            print("no such plant to update")
             return
         }
         
+        let images = plant.images
+        plant.images = []
+                
         do {
             try db.collection("users").document(Auth.auth().currentUser!.uid).collection("plants").document(id).setData(from: plant)
+            plant.images = images
+            uploadImagesToStorage(plant: plant)
         } catch {
             print("Error updating plant: \(error)")
+        }
+    }
+    
+    private func uploadImagesToStorage(plant: Plant) {
+        let dispatchGroup = DispatchGroup()
+        let storage = Storage.storage()
+        let storageRef = storage.reference()
+        
+        var images = [String]()
+        var plant = plant
+
+        for url in plant.images {
+            dispatchGroup.enter()
+            if url.starts(with: "https") {
+                images.append(url)
+                dispatchGroup.leave()
+            } else {
+                let nameExtension = url.components(separatedBy: "/").last!
+                let localFile = URL(string: url)!
+                let fileRef = storageRef.child("\(plant.id!)/\(nameExtension)")
+                
+                let _ = fileRef.putFile(from: localFile, metadata: nil) { metadata, error in
+                    guard metadata != nil else {
+                        print("Some error occured with metadata: \(error!.localizedDescription)")
+                        dispatchGroup.leave()
+                        return
+                    }
+                    
+                    fileRef.downloadURL { url, error in
+                        if let url = url {
+                            images.append(url.absoluteString)
+                        }
+                        dispatchGroup.leave()
+                    }
+                }
+            }
+        }
+        
+        dispatchGroup.notify(queue: .main) {
+            do {
+                plant.images = images
+                try Firestore.firestore().collection("users").document(Auth.auth().currentUser!.uid).collection("plants").document(plant.id!).setData(from: plant)
+            } catch {
+                print("Error saving plant")
+            }
         }
     }
 }

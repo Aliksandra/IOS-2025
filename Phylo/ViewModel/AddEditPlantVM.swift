@@ -12,13 +12,15 @@ import Foundation
 class AddEditPlantVM: ObservableObject {
     
     public var store: PlantStore? = nil
-    private var plant: Plant = Plant.emptyPlant()
+    @Published var plant: Plant = Plant.emptyPlant()
     
     private var plantBinding: Binding<Plant>? = nil
     private var editing = false
 
     @Published var photoSelection: [PhotosPickerItem] = []
     @Published var stepperLabel = ""
+    @Published var loadingImages: Bool = false
+    @Published var images: [String] = []
     
     init() {
         self.editing = false
@@ -30,6 +32,7 @@ class AddEditPlantVM: ObservableObject {
         self.plantBinding = plant
         self.plant = plant.wrappedValue
         self.editing = true
+        self.images = plant.wrappedValue.images
         calculateLabel()
     }
         
@@ -57,12 +60,7 @@ class AddEditPlantVM: ObservableObject {
         get { plant.wateringIntervalDays }
         set { plant.wateringIntervalDays = newValue }
     }
-    
-    var images: [String] {
-        get { plant.images }
-        set { plant.images = newValue }
-    }
-        
+            
     var navTitle: String {
         self.plant.id == "-1" ? "Adding a plant" : "Editing \(name)"
     }
@@ -108,28 +106,34 @@ class AddEditPlantVM: ObservableObject {
         }
     }
     
-    func loadImages() async {
-        var images: [URL] = []
-        do {
-            for item in self.photoSelection {
-                if let item = try? await item.loadTransferable(type: URL.self) {
-                    images.append(item)
-                } else if let data = try? await item.loadTransferable(type: Data.self) {
-                    let fileExtension = item.supportedContentTypes.first?.preferredFilenameExtension ?? "jpg"
-                    let tempDir = FileManager.default.temporaryDirectory
-                    let fileName = "\(UUID().uuidString).\(fileExtension)"
-                    let fileURL = tempDir.appendingPathComponent(fileName)
-                    
-                    try data.write(to: fileURL)
-                    images.append(fileURL)
+    func loadImages() {
+        loadingImages = true
+        Task {
+            var images: [URL] = []
+            do {
+                for item in self.photoSelection {
+                    if let item = try? await item.loadTransferable(type: URL.self) {
+                        images.append(item)
+                    } else if let data = try? await item.loadTransferable(type: Data.self) {
+                        let fileExtension = item.supportedContentTypes.first?.preferredFilenameExtension ?? "jpg"
+                        let tempDir = FileManager.default.temporaryDirectory
+                        let fileName = "\(UUID().uuidString).\(fileExtension)"
+                        let fileURL = tempDir.appendingPathComponent(fileName)
+                        
+                        try data.write(to: fileURL)
+                        images.append(fileURL)
+                    }
                 }
+            } catch {
+                print("Error: \(error.localizedDescription)")
             }
-        } catch {
-            print("Error: \(error.localizedDescription)")
-        }
-        
-        for image in images {
-            self.images.append(image.absoluteString)
+            
+            await MainActor.run {
+                for image in images {
+                    self.images.append(image.absoluteString)
+                }
+                self.loadingImages = false
+            }
         }
     }
 }

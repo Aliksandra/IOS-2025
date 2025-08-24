@@ -35,11 +35,8 @@ class PlantNetVM: ObservableObject {
                 let bestResult = results[0]
                 
                 let gbif = (bestResult["gbif"] as! [String: Any])["id"] as! String?
-                
-                print(gbif)
-                
+                                
                 if let gbif = gbif {
-                    
                     self.gbifURL = "https://www.gbif.org/species/\(gbif)"
                     print(self.gbifURL)
                 }

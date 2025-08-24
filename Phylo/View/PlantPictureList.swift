@@ -11,33 +11,37 @@ struct PlantPictureList: View {
     @Binding var images: [String]
     
     var body: some View {
-        List(images.indices, id: \.self) { image_index in
-            HStack {
-                AsyncImage(url: URL(string: images[image_index])) { result in
-                    result.image?
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
+        if images.isEmpty {
+            Text("No images")
+        } else {
+            List(images.indices, id: \.self) { image_index in
+                HStack {
+                    AsyncImage(url: URL(string: images[image_index])) { result in
+                        result.image?
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                    }
+                    Button {
+                        moveUp(index: image_index)
+                    } label: {
+                        Image(systemName: "chevron.up")
+                    }.buttonStyle(.borderless)
+                        .padding()
+                        .disabled(image_index == 0)
+                    
+                    Button {
+                        moveDown(index: image_index)
+                    } label: {
+                        Image(systemName: "chevron.down")
+                    }.buttonStyle(.borderless)
+                        .padding()
+                        .disabled(image_index == images.count - 1)
+                    Button(role: .destructive) {
+                        remove(index: image_index)
+                    } label: {
+                        Image(systemName: "minus.circle")
+                    }.buttonStyle(.borderless).padding()
                 }
-                Button {
-                    moveUp(index: image_index)
-                } label: {
-                    Image(systemName: "chevron.up")
-                }.buttonStyle(.borderless)
-                    .padding()
-                    .disabled(image_index == 0)
-                
-                Button {
-                    moveDown(index: image_index)
-                } label: {
-                    Image(systemName: "chevron.down")
-                }.buttonStyle(.borderless)
-                    .padding()
-                    .disabled(image_index == images.count - 1)
-                Button(role: .destructive) {
-                    remove(index: image_index)
-                } label: {
-                    Image(systemName: "minus.circle")
-                }.buttonStyle(.borderless).padding()
             }
         }
     }
@@ -59,7 +63,10 @@ struct PlantPictureList: View {
     }
     
     func remove(index: Int) {
-        images.remove(at: index)
+        if images.count >= 0 && index < images.count {
+            print("Removing image \(index)")
+            images.remove(at: index)
+        }
     }
 }
 

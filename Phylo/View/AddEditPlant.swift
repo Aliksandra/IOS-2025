@@ -47,15 +47,18 @@ struct AddEditPlant: View {
             }
             Section("Pictures") {
                 PhotosPicker(selection: $vm.photoSelection,
+                             maxSelectionCount: 5,
                              matching: .images,
                              photoLibrary: .shared()) {
                     Text("Add picture")
                 }
                 PlantPictureList(images: $vm.images)
-            }.onChange(of: vm.photoSelection) { _ in
-                Task {
-                    await vm.loadImages()
+                
+                if vm.loadingImages {
+                    ProgressView()
                 }
+            }.onChange(of: vm.photoSelection) { _ in
+                vm.loadImages()
             }
         }.onAppear {
             print(store)
