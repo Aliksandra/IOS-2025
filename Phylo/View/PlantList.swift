@@ -12,21 +12,23 @@ struct PlantList: View {
     
     var body: some View {
         VStack {
-            List($store.userPlants) { $plant in
-                NavigationLink {
-                    PlantView(plant: $plant)
-                } label: {
-                    Text(plant.givenName)
+            if ($store.userPlants.isEmpty) {
+                Text("No plants saved yet")
+            } else {
+                List($store.userPlants) { $plant in
+                    NavigationLink {
+                        PlantView(plant: $plant)
+                    } label: {
+                        Text(plant.givenName)
+                    }
                 }
             }
+            Spacer()
             NavigationLink {
                 PlantNetView()
             } label: {
                 Text("Discover a plant")
             }
-            
-            Spacer()
-
         }.navigationBarTitle(Text("Phylo"))
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {

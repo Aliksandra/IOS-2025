@@ -25,9 +25,7 @@ class AuthVM: ObservableObject {
                 return
             }
             
-            
             self.db.collection("users").addDocument(data: ["id": result!.user.uid])
-            self.db.collection("users").document(result!.user.uid).collection("plants").addDocument(data: ["user_id": result!.user.uid])
         }
     }
     

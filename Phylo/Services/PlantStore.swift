@@ -8,14 +8,16 @@
 import FirebaseFirestore
 import FirebaseCore
 import FirebaseStorage
+import FirebaseAuth
 
 class PlantStore: ObservableObject {
     private var db = Firestore.firestore()
     @Published var userPlants: [Plant] = []
     
     func getPlants() {
+        userPlants.removeAll()
         do {
-            let ref = db.collection("plants")
+            let ref = db.collection("users").document(Auth.auth().currentUser!.uid).collection("plants")
             
             ref.getDocuments { snap, error in
                 if let error = error {
@@ -23,13 +25,12 @@ class PlantStore: ObservableObject {
                 }
                 
                 if let snap = snap {
-                    self.userPlants = snap.documents.map { document in
+                    for document in snap.documents {
                         do {
-                            return try document.data(as: Plant.self)
+                            self.userPlants.append(try document.data(as: Plant.self))
                         } catch {
-                            print(error)
+                            print("Couldn't parse to plant: \(error)")
                         }
-                        return Plant.emptyPlant()
                     }
                     
                     // set up notifications for each plant
@@ -60,7 +61,6 @@ class PlantStore: ObservableObject {
                                 UNUserNotificationCenter.current().add(request)
                             }
                         }
-                        
                     }
                 }
             }
@@ -74,7 +74,7 @@ class PlantStore: ObservableObject {
 
         print("Adding a plant: \(plant)")
         do {
-            let plantRef = try db.collection("plants").addDocument(from: plant)
+            let plantRef = try db.collection("users").document(Auth.auth().currentUser!.uid).collection("plants").addDocument(from: plant)
             let folder = plantRef.documentID
             
             var uploadedURLs: [String] = []
@@ -121,7 +121,7 @@ class PlantStore: ObservableObject {
             return
         }
         
-        db.collection("plants").document(id).delete { error in
+        db.collection("users").document(Auth.auth().currentUser!.uid).collection("plants").document(id).delete { error in
             if error != nil {
                 print("Error deleting plant: \(error!)")
             }
@@ -136,7 +136,7 @@ class PlantStore: ObservableObject {
         }
         
         do {
-            try db.collection("plants").document(id).setData(from: plant)
+            try db.collection("users").document(Auth.auth().currentUser!.uid).collection("plants").document(id).setData(from: plant)
         } catch {
             print("Error updating plant: \(error)")
         }

@@ -15,7 +15,6 @@ struct PlantBackgroundImages: View {
     var body: some View {
         HStack {
             Button {
-                print(imageIndex)
                 if (imageIndex - 1 > 0) {
                     imageIndex -= 1
                 } else {
@@ -23,7 +22,7 @@ struct PlantBackgroundImages: View {
                 }
             } label: {
                 Image(systemName: "arrow.left.circle")
-            }
+            }.disabled(images.isEmpty || imageIndex - 1 == images.count)
             AsyncImage(url: URL(string: images[imageIndex])){ result in
                 result.image?
                     .resizable()
@@ -37,7 +36,7 @@ struct PlantBackgroundImages: View {
                 }
             } label: {
                 Image(systemName: "arrow.right.circle")
-            }
+            }.disabled(images.isEmpty || imageIndex + 1 == images.count)
         }//        AsyncImage(url: url) { result in
 //            result.image?
 //                .resizable()

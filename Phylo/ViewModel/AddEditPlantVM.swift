@@ -18,16 +18,19 @@ class AddEditPlantVM: ObservableObject {
     private var editing = false
 
     @Published var photoSelection: [PhotosPickerItem] = []
+    @Published var stepperLabel = ""
     
     init() {
         self.editing = false
         self.plantBinding = nil
+        calculateLabel()
     }
     
     init(plant: Binding<Plant>) {
         self.plantBinding = plant
         self.plant = plant.wrappedValue
         self.editing = true
+        calculateLabel()
     }
         
     var name: String {
@@ -59,22 +62,28 @@ class AddEditPlantVM: ObservableObject {
         get { plant.images }
         set { plant.images = newValue }
     }
-    
-    var stepperLabel: String {
-        wateringInterval == 1 ? "1 day" : "\(wateringInterval) days"
-    }
-    
+        
     var navTitle: String {
         self.plant.id == "-1" ? "Adding a plant" : "Editing \(name)"
     }
     
+    private func calculateLabel() {
+        if wateringInterval == 1 {
+            self.stepperLabel = "1 day"
+        } else {
+            self.stepperLabel = "\(wateringInterval) days"
+        }
+    }
+    
     func incrementInterval() {
         self.wateringInterval += 1
+        calculateLabel()
     }
     
     func decrementInterval() {
         if self.wateringInterval > 1 {
             self.wateringInterval -= 1
+            calculateLabel()
         }
     }
     

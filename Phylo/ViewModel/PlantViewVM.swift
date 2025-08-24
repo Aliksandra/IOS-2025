@@ -39,7 +39,14 @@ class PlantViewVM: ObservableObject {
     var imageURL: URL? { URL(string: plant.images[0]) }
     
     var wateringLabel: String {
-        "Needs water every \(plant.wateringIntervalDays) day\(plant.wateringIntervalDays > 1 ? "(s)" : "" )"
+        get {
+            if plant.wateringIntervalDays == 1 {
+                "Needs water every day"
+            } else {
+                "Needs water every \(plant.wateringIntervalDays) days"
+            }
+        }
+        
     }
     
     func deletePlant() {
