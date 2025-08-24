@@ -23,7 +23,6 @@ class PlantStore: ObservableObject {
                 }
                 
                 if let snap = snap {
-                    
                     self.userPlants = snap.documents.map { document in
                         do {
                             return try document.data(as: Plant.self)
@@ -32,10 +31,42 @@ class PlantStore: ObservableObject {
                         }
                         return Plant.emptyPlant()
                     }
+                    
+                    // set up notifications for each plant
+                    UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]) { success, error in
+                        if let error {
+                            print(error.localizedDescription)
+                        }
+                    }
+                    
+                    UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
+                    self.userPlants.forEach { plant in
+                        UNUserNotificationCenter.current().getPendingNotificationRequests { requests in
+                            var ids: [String] = []
+                            for request in requests {
+                                ids.append(request.identifier as String)
+                            }
+                            
+                            if ids.firstIndex(of: plant.id!) == nil {
+                                let content = UNMutableNotificationContent()
+                                content.title = "Water your plant!"
+                                content.subtitle = "Plant \(plant.givenName) at \(plant.placement) needs water!"
+                                content.sound = UNNotificationSound.default
+                                
+                                let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 60, repeats: true)
+                                let request = UNNotificationRequest(identifier: plant.id!, content: content, trigger: trigger)
+                                
+                                print("registered notification for \(plant.givenName)")
+                                UNUserNotificationCenter.current().add(request)
+                            }
+                        }
+                        
+                    }
                 }
             }
         }
     }
+    
     
     func addPlant(plant: Plant)  {
         let storage = Storage.storage()

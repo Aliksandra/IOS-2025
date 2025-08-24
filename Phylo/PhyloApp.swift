@@ -24,7 +24,6 @@ struct PhyloApp: App {
 
     var body: some Scene {
         WindowGroup {
-//            PlantNetView()
             NavigationStack {
                 if userLoggedIn {
                     PlantList()
@@ -34,7 +33,7 @@ struct PhyloApp: App {
             }
             .environmentObject(store)
             .onAppear {
-                Auth.auth().addStateDidChangeListener { auth, user in
+                let _ = Auth.auth().addStateDidChangeListener { auth, user in
                     if user != nil {
                         userLoggedIn.toggle()
                     }
