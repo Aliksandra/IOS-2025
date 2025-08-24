@@ -14,4 +14,12 @@ class PlantListVM: ObservableObject {
     @Published var plantList: [Plant] = []
     
     @Published var selection = Set<Int>()
+    
+    func signOut() {
+        do {
+            try Auth.auth().signOut()
+        } catch {
+            print("Couldn't log out: \(error)")
+        }
+    }
 }

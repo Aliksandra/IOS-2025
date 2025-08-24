@@ -36,6 +36,13 @@ struct PlantList: View {
                         Image(systemName: "plus.circle")
                     }
                 }
+                ToolbarItem(placement: .topBarLeading) {
+                    Button {
+                        vm.signOut()
+                    } label: {
+                        Image(systemName: "rectangle.portrait.and.arrow.right")
+                    }
+                }
             }
             .onAppear {
                 vm.store = store

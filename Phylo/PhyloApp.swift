@@ -34,9 +34,7 @@ struct PhyloApp: App {
             .environmentObject(store)
             .onAppear {
                 let _ = Auth.auth().addStateDidChangeListener { auth, user in
-                    if user != nil {
-                        userLoggedIn.toggle()
-                    }
+                    userLoggedIn = user != nil
                 }
             }
         }

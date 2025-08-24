@@ -16,6 +16,7 @@ class AuthVM: ObservableObject {
     @Published var email: String = ""
     @Published var password: String = ""
     @Published var confirmPassword: String = ""
+    private var db = Firestore.firestore()
                 
     func signUp() {
         Auth.auth().createUser(withEmail: email, password: password) { result, error in
@@ -23,6 +24,10 @@ class AuthVM: ObservableObject {
                 print("Error signing up: \(error.localizedDescription)")
                 return
             }
+            
+            
+            self.db.collection("users").addDocument(data: ["id": result!.user.uid])
+            self.db.collection("users").document(result!.user.uid).collection("plants").addDocument(data: ["user_id": result!.user.uid])
         }
     }
     
