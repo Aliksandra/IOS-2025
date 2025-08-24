@@ -40,7 +40,6 @@ class PlantStore: ObservableObject {
                         }
                     }
                     
-//                    UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
                     self.userPlants.forEach { plant in
                         UNUserNotificationCenter.current().getPendingNotificationRequests { requests in
                             var ids: [String] = []
@@ -64,11 +63,8 @@ class PlantStore: ObservableObject {
         var plant = plant
 
         do {
-            let images = plant.images
-            plant.images = []
-            
-            try db.collection("users").document(Auth.auth().currentUser!.uid).collection("plants").addDocument(from: plant)
-            plant.images = images
+            let ref = try db.collection("users").document(Auth.auth().currentUser!.uid).collection("plants").addDocument(from: plant)
+            plant.id = ref.documentID
             updatePlant(plant: plant)
         } catch {
             print("Error adding a plant: \(error)")
@@ -105,11 +101,12 @@ class PlantStore: ObservableObject {
             
             plantDoc.getDocument() { snap, error in
                 if let error = error {
-                    print("Error in fetching the document: \(plantDoc)")
+                    print("Error in fetching the document: \(error)")
                     return
                 }
                 
                 if (snap?.data()?["wateringInterval"] as? Int) != plant.wateringIntervalDays {
+                    print("watering interval changed, redoing notifications")
                     // update notification for the plant
                     UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [plant.id!])
                     let request = self.getNotificationRequest(plant: plant)
@@ -163,12 +160,8 @@ class PlantStore: ObservableObject {
         }
         
         dispatchGroup.notify(queue: .main) {
-            do {
-                plant.images = images
-                try self.db.collection("users").document(Auth.auth().currentUser!.uid).collection("plants").document(plant.id!).setData(from: plant)
-            } catch {
-                print("Error saving plant")
-            }
+            plant.images = images
+            self.db.collection("users").document(Auth.auth().currentUser!.uid).collection("plants").document(plant.id!).updateData(["images": plant.images])
         }
     }
     

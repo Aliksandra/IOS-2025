@@ -64,13 +64,15 @@ struct AddEditPlant: View {
                 vm.loadImages()
             }
         }.onAppear {
-            print(store)
             self.vm.store = store
         }.navigationTitle(Text(vm.navTitle))
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") {
                         vm.save()
+                        Task {
+                            
+                        }
                         dismiss()
                     }.buttonStyle(.borderless)
                 }

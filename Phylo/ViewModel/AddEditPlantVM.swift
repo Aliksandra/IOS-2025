@@ -22,7 +22,6 @@ class AddEditPlantVM: ObservableObject {
     @Published var loadingImages: Bool = false
     @Published var images: [String] = []
     
-    
     init() {
         self.editing = false
         self.plantBinding = nil
@@ -117,11 +116,11 @@ class AddEditPlantVM: ObservableObject {
     func loadImages() {
         loadingImages = true
         Task {
-            var images: [URL] = []
+            var images: [String] = []
             do {
                 for item in self.photoSelection {
                     if let item = try? await item.loadTransferable(type: URL.self) {
-                        images.append(item)
+                        images.append(item.absoluteString)
                     } else if let data = try? await item.loadTransferable(type: Data.self) {
                         let fileExtension = item.supportedContentTypes.first?.preferredFilenameExtension ?? "jpg"
                         let tempDir = FileManager.default.temporaryDirectory
@@ -129,7 +128,7 @@ class AddEditPlantVM: ObservableObject {
                         let fileURL = tempDir.appendingPathComponent(fileName)
                         
                         try data.write(to: fileURL)
-                        images.append(fileURL)
+                        images.append(fileURL.absoluteString)
                     }
                 }
             } catch {
@@ -137,9 +136,10 @@ class AddEditPlantVM: ObservableObject {
             }
             
             await MainActor.run {
-                for image in images {
-                    self.images.append(image.absoluteString)
+                if !self.editing {
+                    self.images.removeAll()
                 }
+                self.images.append(contentsOf: images)
                 self.loadingImages = false
             }
         }
