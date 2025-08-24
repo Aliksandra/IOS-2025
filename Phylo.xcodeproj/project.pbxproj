@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		D9329DCB2E59B3F900BCFD82 /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = D9329DCA2E59B3F900BCFD82 /* FirebaseStorage */; };
+		D9329DDD2E5A080000BCFD82 /* MultipartForm in Frameworks */ = {isa = PBXBuildFile; productRef = D9329DDC2E5A080000BCFD82 /* MultipartForm */; };
+		D9329DE02E5A0C4400BCFD82 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = D9329DDF2E5A0C4400BCFD82 /* Alamofire */; };
 		D98B12B82E1EAD000050FBD0 /* FirebaseAI in Frameworks */ = {isa = PBXBuildFile; productRef = D98B12B72E1EAD000050FBD0 /* FirebaseAI */; };
 		D98B12BA2E1EAD000050FBD0 /* FirebaseAppCheck in Frameworks */ = {isa = PBXBuildFile; productRef = D98B12B92E1EAD000050FBD0 /* FirebaseAppCheck */; };
 		D98B12BC2E1EAD000050FBD0 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = D98B12BB2E1EAD000050FBD0 /* FirebaseAuth */; };
@@ -32,10 +35,13 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D9329DE02E5A0C4400BCFD82 /* Alamofire in Frameworks */,
 				D98B12BA2E1EAD000050FBD0 /* FirebaseAppCheck in Frameworks */,
 				D98B12BC2E1EAD000050FBD0 /* FirebaseAuth in Frameworks */,
 				D98B12BE2E1EAD000050FBD0 /* FirebaseCore in Frameworks */,
+				D9329DDD2E5A080000BCFD82 /* MultipartForm in Frameworks */,
 				D98B12C22E1EAD000050FBD0 /* FirebaseFirestoreCombine-Community in Frameworks */,
+				D9329DCB2E59B3F900BCFD82 /* FirebaseStorage in Frameworks */,
 				D98B12C02E1EAD000050FBD0 /* FirebaseFirestore in Frameworks */,
 				D98B12B82E1EAD000050FBD0 /* FirebaseAI in Frameworks */,
 			);
@@ -86,6 +92,9 @@
 				D98B12BD2E1EAD000050FBD0 /* FirebaseCore */,
 				D98B12BF2E1EAD000050FBD0 /* FirebaseFirestore */,
 				D98B12C12E1EAD000050FBD0 /* FirebaseFirestoreCombine-Community */,
+				D9329DCA2E59B3F900BCFD82 /* FirebaseStorage */,
+				D9329DDC2E5A080000BCFD82 /* MultipartForm */,
+				D9329DDF2E5A0C4400BCFD82 /* Alamofire */,
 			);
 			productName = Phylo;
 			productReference = D98B12922E1E5EC50050FBD0 /* Phylo.app */;
@@ -117,6 +126,8 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				D98B12B62E1EAD000050FBD0 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				D9329DDB2E5A080000BCFD82 /* XCRemoteSwiftPackageReference "MultipartForm" */,
+				D9329DDE2E5A0C4400BCFD82 /* XCRemoteSwiftPackageReference "Alamofire" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = D98B12932E1E5EC50050FBD0 /* Products */;
@@ -209,6 +220,7 @@
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
 		};
@@ -264,6 +276,7 @@
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
@@ -284,6 +297,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -313,6 +327,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -350,6 +365,22 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		D9329DDB2E5A080000BCFD82 /* XCRemoteSwiftPackageReference "MultipartForm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/davbeck/MultipartForm";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.1.0;
+			};
+		};
+		D9329DDE2E5A0C4400BCFD82 /* XCRemoteSwiftPackageReference "Alamofire" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Alamofire/Alamofire";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.10.2;
+			};
+		};
 		D98B12B62E1EAD000050FBD0 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
@@ -361,6 +392,21 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		D9329DCA2E59B3F900BCFD82 /* FirebaseStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D98B12B62E1EAD000050FBD0 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseStorage;
+		};
+		D9329DDC2E5A080000BCFD82 /* MultipartForm */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D9329DDB2E5A080000BCFD82 /* XCRemoteSwiftPackageReference "MultipartForm" */;
+			productName = MultipartForm;
+		};
+		D9329DDF2E5A0C4400BCFD82 /* Alamofire */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D9329DDE2E5A0C4400BCFD82 /* XCRemoteSwiftPackageReference "Alamofire" */;
+			productName = Alamofire;
+		};
 		D98B12B72E1EAD000050FBD0 /* FirebaseAI */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = D98B12B62E1EAD000050FBD0 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
